@@ -40,6 +40,12 @@ A small dedicated space for the tech stacks and tools I've been working with.
 
 ![Skills room](screenshots/skills.png)
 
+### Socials
+
+a little corner where you can find me on other platforms, check out my work or follow me on instagram. just walk up to an icon and interact with it!
+
+![Socials room](screenshots/socials.png)
+
 ### **Very important feature**
 
 You can even go admire yourself in the mirror. peak gameplay.
