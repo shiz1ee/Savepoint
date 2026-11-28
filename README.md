@@ -48,9 +48,12 @@ a little corner where you can find me on other platforms, check out my work or f
 
 ### **Very important feature**
 
-You can even go admire yourself in the mirror. peak gameplay.
+You can even go admire yourself in the mirror or leave Adam idle long enough for him to start scrolling on his phone. peak gameplay.
 
-![mirror](screenshots/mirror.png)
+<p>
+    <img src="screenshots/mirror.png" width="286" />
+    <img src="screenshots/phone.png" width="286" />
+</p>
 
 ## Controls
 
