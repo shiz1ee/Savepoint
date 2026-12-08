@@ -42,9 +42,14 @@ export default function GameModal() {
                     </div>
                     <div className="game-modal-actions">
                         {cabinet.url && (
-                            <button className="game-modal-btn" onClick={() => window.open(cabinet.url, "_blank")}>
+                            <a
+                                className="game-modal-btn"
+                                href={cabinet.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 New tab
-                            </button>
+                            </a>
                         )}
                         <button className="game-modal-btn" onClick={() => setIsMaximized(!isMaximized)}>
                             {isMaximized ? "Restore" : "Maximize"}

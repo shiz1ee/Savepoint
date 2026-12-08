@@ -12,15 +12,15 @@ export default function ProjectModal() {
                     <h1>{projectData.title}</h1>
                     <div className="modal-btn-container">
                         {projectData.links.map((linkData) => (
-                            <button
+                            <a
                                 key={linkData.id}
-                                className={"modal-btn"}
-                                onClick={() => {
-                                    window.open(linkData.link, "_blank");
-                                }}
+                                className="modal-btn"
+                                href={linkData.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
                                 {linkData.name}
-                            </button>
+                            </a>
                         ))}
                         <button
                             className={"modal-btn"}

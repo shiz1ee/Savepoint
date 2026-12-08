@@ -208,6 +208,9 @@ canvas {
 
     cursor: pointer;
     transition: background 150ms, color 150ms;
+
+    text-decoration: none;
+    text-align: center;
 }
 
 .game-modal-btn:hover {
