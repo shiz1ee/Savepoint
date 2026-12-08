@@ -116,7 +116,10 @@ canvas {
     border-radius: 6px;
     padding: 6px 12px;
     font-family: inherit;
+    font-size: 13.333px;
     cursor: pointer;
+    text-decoration: none;
+    text-align: center;
 }
 
 .game-modal {

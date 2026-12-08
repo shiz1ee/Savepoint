@@ -127,7 +127,6 @@ export default function makeCabinet(k, data, index, total) {
     const open = () => {
         if (near && !store.get(activeCabinetAtom)) {
             store.set(activeCabinetAtom, data);
-            console.log("after set:", store.get(activeCabinetAtom)?.id);
         }
     };
 

@@ -12,14 +12,11 @@ const registry = [];
 export default function addProximityTrigger(k, owner, home, onEnter) {
     const entry = { home, armed: true };
     registry.push(entry);
-    console.log("registered trigger, total:", registry.length);
-
     owner.onUpdate(() => {
         const player = k.get("player")[0];
         if (!player) return;
 
         const dist = player.pos.dist(home);
-         if (dist < 300) console.log("near", Math.round(home.x), Math.round(home.y), "dist", Math.round(dist), "armed", entry.armed);
 
         if (dist > RESET_RADIUS) {
             entry.armed = true;
