@@ -15,12 +15,12 @@ export default function EmailModal() {
 
     const copyEmail = async () => {
         try {
-            await Navigator.clipboard.writeText(email);
+            await navigator.clipboard.writeText(email);
             setOnCopyMessage("Email copied to clipboard!");
-        } catch {
-            setOnCopyMessage(
-                "Couldn't copy automatically. Please copy the email manually."
-            );
+        } catch (error) {
+            console.error("Clipboard error:", error);
+
+            setOnCopyMessage("Couldn't copy automatically.");
         }
     };
 
