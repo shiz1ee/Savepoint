@@ -52,7 +52,7 @@ You can even go admire yourself in the mirror or leave Adam idle long enough for
 
 <p>
     <img src="screenshots/mirror.png" width="286" />
-    <img src="screenshots/phone.png" width="286" />
+    <img src="screenshots/phone.png" width="286"  />
 </p>
 
 ## Controls

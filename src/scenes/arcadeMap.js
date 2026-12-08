@@ -70,8 +70,29 @@ function addTIleLayers(k, map) {
             {
                 draw() {
                     if (!ready) return;
+                    
+                    const cam = k.getCamPos();
+                    const zoom = k.getCamScale();
+
+                    const halfW = k.width() / (2 * zoom.x) + TILE;
+                    const halfH = k.height() / (2 * zoom.y) + TILE;
+
                     for (const t of tiles) {
-                        k.drawSprite({ sprite: t.sprite, frame: t.frame, pos: t.pos, scale: MAP_SCALE, anchor: "center", angle: t.angle, flipX: t.flipX, flipY: t.flipY, });
+                        if (
+                            Math.abs(t.pos.x - cam.x) > halfW ||
+                            Math.abs(t.pos.y - cam.y) > halfH
+                        ) continue;
+
+                        k.drawSprite({
+                            sprite: t.sprite,
+                            frame: t.frame,
+                            pos: t.pos,
+                            scale: MAP_SCALE,
+                            anchor: "center",
+                            angle: t.angle,
+                            flipX: t.flipX,
+                            flipY: t.flipY,
+                        });
                     }
                 },
             },

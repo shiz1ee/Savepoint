@@ -42,27 +42,37 @@ export default function makePlayer(k, posVec2, speed) {
     
 
 
-    player.onUpdate(() => {
-        // smooth like butter cam flow
-        k.setCamPos(
-            k.getCamPos().lerp(player.pos, 1 - Math.exp(-6 * k.dt()))
-        );
-
+    player.onFixedUpdate(() => {
         const dir = isUiOpen()
-            ? k.vec2(0, 0)
+            ? k.vec2(0,0)
             : getDirection(player);
-
+        
         if (dir.len() > 0) {
-
-            player.facing = 
+            player.facing =
                 dir.x !== 0
                     ? dir.x > 0 ? "right" : "left"
-                    : dir.y > 0 ? "down"  : "up";
-            player.move(dir.scale(speed));
+                    : dir.y > 0 ? "down" : "up";
+            
+            player.moveBy(dir.scale(speed * k.fixedDt()));
         }
-        player.direction = dir
 
-        updatePlayerState(player, dir.len() > 0, k.dt());
-        updatePlayerAnimation(k, player);
+        player.direction = dir;
     });
+
+    player.onUpdate(() => {
+        k.setCamPos(
+            k.getCamPos().lerp(
+                player.pos,
+                1 - Math.exp(-6 * k.dt())
+            )
+        );
+
+        updatePlayerState(
+            player,
+            player.direction.len() > 0,
+            k.dt()
+        );
+
+        updatePlayerAnimation(k, player);
+    })
 }
